@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지하철 혼잡 예보</title>
+  <meta name="description" content="역 이름을 검색하면 지금 시간대와 앞으로 2시간의 예상 혼잡도를 30분 단위로 보여 줍니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>지하철 혼잡 예보</h1>
+      <p>타려는 역의 지금과 앞으로 2시간 예상 혼잡도를 확인하세요.</p>
+    </header>
+
+    <section class="search" aria-label="역 검색">
+      <label for="station-input" class="search-label">어느 역에서 타세요?</label>
+      <div class="search-box">
+        <input id="station-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="역 이름 (예: 강남, 판교, ㄱㄴ)"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
+      <p id="search-message" class="search-message" role="status"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <h2 id="station-name" class="station-name"></h2>
+
+      <div class="choices">
+        <div id="line-choices" class="chips" role="radiogroup" aria-label="호선"></div>
+        <div id="direction-choices" class="chips" role="radiogroup" aria-label="방향"></div>
+      </div>
+
+      <div class="time-context">
+        <span id="time-label"></span>
+        <button id="time-toggle" type="button" class="link-button" aria-expanded="false" aria-controls="time-form">시간 바꾸기</button>
+      </div>
+      <form id="time-form" class="time-form" hidden>
+        <label>요일
+          <select id="day-select">
+            <option value="weekday">평일</option>
+            <option value="saturday">토요일</option>
+            <option value="sunday">일요일·공휴일</option>
+          </select>
+        </label>
+        <label>시각
+          <input id="time-input" type="time" step="1800">
+        </label>
+        <button id="time-reset" type="button" class="link-button">지금으로</button>
+      </form>
+
+      <p id="line-notice" class="line-notice" hidden></p>
+      <p id="service-notice" class="service-notice" hidden></p>
+
+      <article id="now-card" class="now-card">
+        <p id="now-slot" class="now-slot"></p>
+        <p id="now-value" class="now-value"></p>
+        <p id="now-level" class="level-pill"></p>
+        <p id="now-message" class="now-message"></p>
+        <p id="now-extra" class="now-extra" hidden></p>
+      </article>
+
+      <section class="forecast" aria-labelledby="forecast-title">
+        <h3 id="forecast-title">앞으로 2시간</h3>
+        <div id="forecast-bars" class="bars"></div>
+        <p id="forecast-note" class="forecast-note" hidden></p>
+      </section>
+
+      <ul id="legend" class="legend" aria-label="혼잡 단계 기준"></ul>
+    </section>
+
+    <footer class="notice">
+      <p><strong>실시간 정보가 아닙니다.</strong> 과거 자료의 평균으로 만든 예상치이며, 실제 상황은 날씨·행사·운행 상황에 따라 다를 수 있어요.</p>
+      <p><strong>1~8호선(서울교통공사 운영 구간)</strong>: 서울교통공사 지하철 혼잡도 자료(2026년 9월 30일 기준)의 30분 단위 열차 혼잡도. 100%는 열차 정원만큼 탄 상태, 약 34%는 좌석이 모두 찬 상태예요.</p>
+      <p><strong>그 밖의 노선</strong>: 서울시 지하철 역별 시간대별 승하차 인원(최근 1년)으로 만든 1시간 단위 역 붐빔 정도. 그 역의 가장 붐비는 시간대를 100으로 둔 값이라 다른 역과 비교할 수 없고, 방향·요일 구분이 없어요.</p>
+    </footer>
+  </main>
+
+  <script src="data/congestion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
